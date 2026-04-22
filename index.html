@@ -1,0 +1,1187 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FitZone – Tu mejor versión empieza aquí</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow:ital,wght@0,400;0,600;0,700;0,900;1,400&family=Barlow+Condensed:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --yellow: #F5C518;
+    --yellow-dark: #d9a800;
+    --black: #0a0a0a;
+    --dark: #111111;
+    --dark2: #1a1a1a;
+    --gray: #2a2a2a;
+    --gray-light: #888;
+    --white: #ffffff;
+    --white-off: #f5f5f5;
+    --text-muted: #aaaaaa;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Barlow', sans-serif;
+    background: var(--white);
+    color: var(--black);
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 5%;
+    height: 70px;
+    background: rgba(10,10,10,0.95);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(245,197,24,0.15);
+    transition: all .3s;
+  }
+
+  .logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+  }
+  .logo-icon {
+    width: 36px; height: 36px;
+    background: var(--yellow);
+    clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 16px;
+  }
+  .logo-text {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 26px;
+    color: var(--white);
+    letter-spacing: 2px;
+  }
+  .logo-text span { color: var(--yellow); }
+
+  .nav-links {
+    display: flex;
+    gap: 36px;
+    list-style: none;
+  }
+  .nav-links a {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 15px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    text-decoration: none;
+    transition: color .2s;
+    position: relative;
+  }
+  .nav-links a::after {
+    content: '';
+    position: absolute;
+    bottom: -4px; left: 0;
+    width: 0; height: 2px;
+    background: var(--yellow);
+    transition: width .3s;
+  }
+  .nav-links a:hover { color: var(--white); }
+  .nav-links a:hover::after { width: 100%; }
+  .nav-links a.active { color: var(--yellow); }
+  .nav-links a.active::after { width: 100%; }
+
+  .btn-nav {
+    background: var(--yellow);
+    color: var(--black);
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700;
+    font-size: 14px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    padding: 12px 24px;
+    border: none;
+    cursor: pointer;
+    text-decoration: none;
+    transition: background .2s, transform .2s;
+    clip-path: polygon(8px 0%, 100% 0%, calc(100% - 8px) 100%, 0% 100%);
+  }
+  .btn-nav:hover { background: var(--yellow-dark); transform: translateY(-1px); }
+
+  .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; }
+  .hamburger span { width: 24px; height: 2px; background: var(--white); transition: .3s; }
+
+  /* ── HERO ── */
+  #inicio {
+    min-height: 100vh;
+    background: var(--black);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    overflow: hidden;
+    position: relative;
+    padding-top: 70px;
+  }
+
+  .hero-bg-pattern {
+    position: absolute;
+    inset: 0;
+    background:
+      repeating-linear-gradient(
+        45deg,
+        transparent,
+        transparent 60px,
+        rgba(245,197,24,0.03) 60px,
+        rgba(245,197,24,0.03) 61px
+      );
+    pointer-events: none;
+  }
+
+  .hero-glow {
+    position: absolute;
+    top: -200px; right: -100px;
+    width: 700px; height: 700px;
+    background: radial-gradient(circle, rgba(245,197,24,0.12) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .hero-content {
+    padding: 80px 0 80px 8%;
+    position: relative;
+    z-index: 2;
+    animation: fadeInUp .8s ease both;
+  }
+
+  .hero-label {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 13px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--yellow);
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .hero-label::before {
+    content: '';
+    width: 30px; height: 2px;
+    background: var(--yellow);
+  }
+
+  .hero-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(64px, 8vw, 110px);
+    line-height: 0.9;
+    color: var(--white);
+    margin-bottom: 8px;
+  }
+  .hero-title .accent { color: var(--yellow); }
+
+  .hero-sub {
+    font-size: 16px;
+    line-height: 1.7;
+    color: var(--text-muted);
+    max-width: 420px;
+    margin: 24px 0 40px;
+  }
+
+  .hero-btns {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+    margin-bottom: 60px;
+  }
+
+  .btn-primary {
+    background: var(--yellow);
+    color: var(--black);
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700;
+    font-size: 15px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    padding: 16px 32px;
+    border: none;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    transition: all .2s;
+    clip-path: polygon(12px 0%, 100% 0%, calc(100% - 12px) 100%, 0% 100%);
+  }
+  .btn-primary:hover { background: var(--yellow-dark); transform: translateY(-2px); }
+  .btn-primary .arrow { font-size: 18px; transition: transform .2s; }
+  .btn-primary:hover .arrow { transform: translateX(4px); }
+
+  .btn-secondary {
+    background: transparent;
+    color: var(--white);
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700;
+    font-size: 15px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    padding: 15px 32px;
+    border: 2px solid rgba(255,255,255,0.3);
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    transition: all .2s;
+  }
+  .btn-secondary:hover { border-color: var(--yellow); color: var(--yellow); }
+
+  .hero-badges {
+    display: flex;
+    gap: 32px;
+    flex-wrap: wrap;
+  }
+  .badge {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--text-muted);
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: .5px;
+  }
+  .badge-icon {
+    width: 36px; height: 36px;
+    background: rgba(245,197,24,0.1);
+    border: 1px solid rgba(245,197,24,0.3);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+  }
+
+  .hero-image-wrap {
+    position: relative;
+    height: 100%;
+    min-height: 600px;
+    overflow: hidden;
+  }
+
+  .hero-image-wrap img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top center;
+    display: block;
+    opacity: .85;
+  }
+
+  .hero-image-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to right, var(--black) 0%, transparent 40%);
+  }
+
+  .hero-stat-badge {
+    position: absolute;
+    bottom: 40px; left: -20px;
+    background: var(--yellow);
+    color: var(--black);
+    padding: 16px 24px;
+    font-family: 'Bebas Neue', sans-serif;
+    animation: float 3s ease-in-out infinite;
+  }
+  .hero-stat-badge .num { font-size: 40px; line-height: 1; }
+  .hero-stat-badge .label { font-size: 14px; letter-spacing: 2px; }
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+  }
+
+  /* ── SECTION COMMON ── */
+  section { padding: 100px 5%; }
+
+  .section-label {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 13px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--yellow);
+    text-align: center;
+    margin-bottom: 16px;
+  }
+
+  .section-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(36px, 4vw, 56px);
+    text-align: center;
+    line-height: 1.05;
+    margin-bottom: 60px;
+  }
+
+  /* ── SERVICES ── */
+  #servicios {
+    background: var(--white-off);
+  }
+
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 24px;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .service-card {
+    background: var(--white);
+    padding: 40px 28px;
+    border: 1px solid #e8e8e8;
+    border-bottom: 3px solid transparent;
+    transition: all .3s;
+    position: relative;
+    overflow: hidden;
+  }
+  .service-card::before {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 3px;
+    background: var(--yellow);
+    transform: scaleX(0);
+    transition: transform .3s;
+  }
+  .service-card:hover { transform: translateY(-6px); box-shadow: 0 20px 60px rgba(0,0,0,0.1); }
+  .service-card:hover::before { transform: scaleX(1); }
+
+  .service-icon {
+    width: 56px; height: 56px;
+    background: rgba(245,197,24,0.1);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 26px;
+    margin-bottom: 20px;
+  }
+
+  .service-card h3 {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700;
+    font-size: 20px;
+    letter-spacing: .5px;
+    margin-bottom: 12px;
+  }
+
+  .service-card p {
+    font-size: 14px;
+    line-height: 1.7;
+    color: #666;
+  }
+
+  /* ── ABOUT ── */
+  #nosotros {
+    background: var(--white);
+    display: block;
+    padding: 100px 5%;
+  }
+
+  .about-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: center;
+  }
+
+  .about-image-wrap {
+    position: relative;
+  }
+
+  .about-image-wrap img {
+    width: 100%;
+    height: 480px;
+    object-fit: cover;
+    display: block;
+  }
+
+  .about-dots {
+    position: absolute;
+    top: -20px; left: -20px;
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 8px;
+    z-index: -1;
+  }
+  .about-dot {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    background: var(--yellow);
+    opacity: 0.5;
+  }
+
+  .about-label {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 13px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--yellow);
+    margin-bottom: 16px;
+  }
+
+  .about-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(36px, 4vw, 52px);
+    line-height: 1.05;
+    margin-bottom: 24px;
+  }
+
+  .about-text {
+    font-size: 16px;
+    line-height: 1.8;
+    color: #555;
+    margin-bottom: 40px;
+  }
+
+  .stats-row {
+    display: flex;
+    gap: 40px;
+    flex-wrap: wrap;
+  }
+
+  .stat {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .stat-icon {
+    width: 44px; height: 44px;
+    background: var(--yellow);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 20px;
+  }
+
+  .stat-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 36px;
+    color: var(--black);
+    line-height: 1;
+  }
+
+  .stat-label {
+    font-size: 13px;
+    color: #888;
+    font-weight: 600;
+    letter-spacing: .5px;
+  }
+
+  /* ── PLANES ── */
+  #planes {
+    background: var(--dark);
+  }
+
+  #planes .section-title { color: var(--white); }
+  #planes .section-label { }
+
+  .planes-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  .plan-card {
+    background: var(--dark2);
+    border: 1px solid var(--gray);
+    padding: 48px 36px;
+    position: relative;
+    transition: transform .3s;
+  }
+  .plan-card:hover { transform: translateY(-6px); }
+  .plan-card.featured {
+    background: var(--yellow);
+    border-color: var(--yellow);
+  }
+
+  .plan-badge {
+    position: absolute;
+    top: -14px; left: 50%;
+    transform: translateX(-50%);
+    background: var(--black);
+    color: var(--yellow);
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 6px 16px;
+  }
+
+  .plan-name {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 28px;
+    letter-spacing: 2px;
+    color: var(--white);
+    margin-bottom: 8px;
+  }
+  .plan-card.featured .plan-name { color: var(--black); }
+
+  .plan-price {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 64px;
+    line-height: 1;
+    color: var(--yellow);
+    margin: 16px 0;
+  }
+  .plan-card.featured .plan-price { color: var(--black); }
+
+  .plan-price span {
+    font-family: 'Barlow', sans-serif;
+    font-size: 18px;
+    font-weight: 600;
+    vertical-align: super;
+  }
+
+  .plan-period {
+    font-size: 14px;
+    color: var(--text-muted);
+    margin-bottom: 32px;
+  }
+  .plan-card.featured .plan-period { color: rgba(0,0,0,0.6); }
+
+  .plan-features {
+    list-style: none;
+    margin-bottom: 40px;
+  }
+  .plan-features li {
+    padding: 10px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.07);
+    font-size: 15px;
+    color: var(--text-muted);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .plan-card.featured .plan-features li {
+    border-bottom-color: rgba(0,0,0,0.1);
+    color: rgba(0,0,0,0.75);
+  }
+  .plan-features li::before {
+    content: '✓';
+    color: var(--yellow);
+    font-weight: 900;
+    font-size: 14px;
+    flex-shrink: 0;
+  }
+  .plan-card.featured .plan-features li::before { color: var(--black); }
+
+  .btn-plan {
+    width: 100%;
+    padding: 16px;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700;
+    font-size: 15px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    cursor: pointer;
+    border: none;
+    transition: all .2s;
+    text-decoration: none;
+    display: block;
+    text-align: center;
+  }
+  .btn-plan-outline {
+    background: transparent;
+    color: var(--yellow);
+    border: 2px solid var(--yellow);
+  }
+  .btn-plan-outline:hover { background: var(--yellow); color: var(--black); }
+  .btn-plan-dark {
+    background: var(--black);
+    color: var(--yellow);
+  }
+  .btn-plan-dark:hover { background: #1a1a1a; }
+
+  /* ── TESTIMONIOS ── */
+  #testimonios {
+    background: var(--white-off);
+  }
+
+  .testimonios-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .testimonio-card {
+    background: var(--white);
+    padding: 36px;
+    border: 1px solid #ebebeb;
+    position: relative;
+    transition: transform .3s, box-shadow .3s;
+  }
+  .testimonio-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 20px 60px rgba(0,0,0,0.08);
+  }
+
+  .quote-icon {
+    font-family: Georgia, serif;
+    font-size: 80px;
+    line-height: .8;
+    color: var(--yellow);
+    opacity: .4;
+    position: absolute;
+    top: 20px; right: 24px;
+  }
+
+  .testimonio-text {
+    font-size: 15px;
+    line-height: 1.8;
+    color: #555;
+    margin-bottom: 28px;
+    font-style: italic;
+  }
+
+  .testimonio-author {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+
+  .author-avatar {
+    width: 52px; height: 52px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 3px solid var(--yellow);
+  }
+
+  .author-info h4 {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700;
+    font-size: 17px;
+    letter-spacing: .5px;
+  }
+
+  .stars {
+    color: var(--yellow);
+    font-size: 14px;
+    letter-spacing: 2px;
+    margin-top: 2px;
+  }
+
+  /* ── CTA BAND ── */
+  .cta-band {
+    background: var(--dark);
+    padding: 80px 5%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 40px;
+    flex-wrap: wrap;
+  }
+
+  .cta-icon-wrap {
+    width: 80px; height: 80px;
+    background: var(--yellow);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 36px;
+    flex-shrink: 0;
+  }
+
+  .cta-text h2 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(28px, 3vw, 44px);
+    color: var(--white);
+    letter-spacing: 1px;
+  }
+
+  .cta-text p {
+    font-size: 15px;
+    color: var(--text-muted);
+    margin-top: 8px;
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--black);
+    padding: 70px 5% 30px;
+    border-top: 1px solid var(--gray);
+  }
+
+  .footer-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1.5fr;
+    gap: 60px;
+    margin-bottom: 60px;
+  }
+
+  .footer-brand p {
+    font-size: 14px;
+    color: var(--text-muted);
+    line-height: 1.8;
+    margin: 16px 0 24px;
+    max-width: 260px;
+  }
+
+  .social-links {
+    display: flex;
+    gap: 12px;
+  }
+
+  .social-link {
+    width: 38px; height: 38px;
+    border: 1px solid var(--gray);
+    display: flex; align-items: center; justify-content: center;
+    color: var(--text-muted);
+    font-size: 16px;
+    text-decoration: none;
+    transition: all .2s;
+    border-radius: 50%;
+  }
+  .social-link:hover { border-color: var(--yellow); color: var(--yellow); }
+
+  .footer-col h4 {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700;
+    font-size: 14px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--white);
+    margin-bottom: 20px;
+  }
+
+  .footer-col ul { list-style: none; }
+  .footer-col ul li { margin-bottom: 12px; }
+  .footer-col ul li a {
+    color: var(--text-muted);
+    text-decoration: none;
+    font-size: 14px;
+    transition: color .2s;
+  }
+  .footer-col ul li a:hover { color: var(--yellow); }
+
+  .footer-contact li {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    color: var(--text-muted);
+    font-size: 14px;
+    margin-bottom: 14px;
+    line-height: 1.6;
+  }
+
+  .footer-contact li .icon { color: var(--yellow); font-size: 16px; flex-shrink: 0; margin-top: 2px; }
+
+  .footer-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: 30px;
+    border-top: 1px solid var(--gray);
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .footer-bottom p {
+    color: var(--text-muted);
+    font-size: 13px;
+  }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity .7s ease, transform .7s ease;
+  }
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* ── MOBILE ── */
+  @media (max-width: 900px) {
+    #inicio { grid-template-columns: 1fr; }
+    .hero-image-wrap { display: none; }
+    .hero-content { padding: 60px 5%; }
+    .hero-title { font-size: 72px; }
+
+    .services-grid { grid-template-columns: repeat(2, 1fr); }
+    .planes-grid { grid-template-columns: 1fr; }
+    .testimonios-grid { grid-template-columns: 1fr; }
+    .about-inner { grid-template-columns: 1fr; gap: 40px; }
+    .footer-grid { grid-template-columns: 1fr 1fr; }
+    .nav-links { display: none; }
+    .hamburger { display: flex; }
+    .cta-band { flex-direction: column; text-align: center; }
+    .cta-icon-wrap { margin: 0 auto; }
+  }
+
+  @media (max-width: 600px) {
+    .services-grid { grid-template-columns: 1fr; }
+    .footer-grid { grid-template-columns: 1fr; }
+    .hero-title { font-size: 56px; }
+    .stats-row { gap: 20px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="navbar">
+  <a href="#inicio" class="logo">
+    <div class="logo-icon">⚡</div>
+    <div class="logo-text">FIT<span>ZONE</span></div>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#inicio" class="active">Inicio</a></li>
+    <li><a href="#servicios">Servicios</a></li>
+    <li><a href="#nosotros">Sobre Nosotros</a></li>
+    <li><a href="#planes">Planes</a></li>
+    <li><a href="#testimonios">Testimonios</a></li>
+    <li><a href="#contacto">Contacto</a></li>
+  </ul>
+  <a href="#planes" class="btn-nav">Únete ahora</a>
+  <div class="hamburger" onclick="toggleMenu()">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section id="inicio">
+  <div class="hero-bg-pattern"></div>
+  <div class="hero-glow"></div>
+
+  <div class="hero-content">
+    <div class="hero-label">Tu mejor versión empieza aquí</div>
+    <h1 class="hero-title">
+      ENTRENA HOY<br>
+      <span class="accent">VIVE MEJOR</span>
+    </h1>
+    <p class="hero-sub">
+      En FitZone te ayudamos a transformar tu cuerpo y mente con entrenadores profesionales y un ambiente que te motiva a más.
+    </p>
+    <div class="hero-btns">
+      <a href="#planes" class="btn-primary">Comienza ahora <span class="arrow">→</span></a>
+      <a href="#nosotros" class="btn-secondary">Conoce más</a>
+    </div>
+    <div class="hero-badges">
+      <div class="badge">
+        <div class="badge-icon">🏋️</div>
+        <span>Equipos de alta calidad</span>
+      </div>
+      <div class="badge">
+        <div class="badge-icon">👤</div>
+        <span>Entrenadores certificados</span>
+      </div>
+      <div class="badge">
+        <div class="badge-icon">📅</div>
+        <span>Planes personalizados</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero-image-wrap">
+    <img src="https://images.unsplash.com/photo-1571019614242-c5c5dee9f50b?w=900&q=80" alt="Atleta en FitZone">
+    <div class="hero-image-overlay"></div>
+    <div class="hero-stat-badge">
+      <div class="num">+500</div>
+      <div class="label">Miembros activos</div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICIOS -->
+<section id="servicios">
+  <div class="section-label">Nuestros Servicios</div>
+  <h2 class="section-title">Todo lo que necesitas<br>para lograr tus metas</h2>
+
+  <div class="services-grid">
+    <div class="service-card reveal">
+      <div class="service-icon">🏋️</div>
+      <h3>Entrenamiento Personalizado</h3>
+      <p>Planes adaptados a tus objetivos y condición física con seguimiento profesional constante.</p>
+    </div>
+    <div class="service-card reveal" style="transition-delay:.1s">
+      <div class="service-icon">🥗</div>
+      <h3>Asesoría Nutricional</h3>
+      <p>Guía profesional para mejorar tus hábitos alimenticios y potenciar tus resultados.</p>
+    </div>
+    <div class="service-card reveal" style="transition-delay:.2s">
+      <div class="service-icon">👥</div>
+      <h3>Clases Grupales</h3>
+      <p>Variedad de clases para todos los niveles. Energía, motivación y comunidad garantizada.</p>
+    </div>
+    <div class="service-card reveal" style="transition-delay:.3s">
+      <div class="service-icon">📊</div>
+      <h3>Seguimiento y Evaluación</h3>
+      <p>Monitoreamos tu progreso constantemente para que sigas mejorando y alcances tus metas.</p>
+    </div>
+  </div>
+</section>
+
+<!-- NOSOTROS -->
+<section id="nosotros">
+  <div class="about-inner">
+    <div class="about-image-wrap reveal">
+      <div class="about-dots">
+        <script>for(let i=0;i<25;i++) document.write('<div class="about-dot"></div>')</script>
+      </div>
+      <img src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=800&q=80" alt="Entrenadores FitZone">
+    </div>
+    <div class="reveal" style="transition-delay:.2s">
+      <div class="about-label">Sobre Nosotros</div>
+      <h2 class="about-title">Más que un gimnasio,<br>somos tu aliado</h2>
+      <p class="about-text">
+        En FitZone creemos en un enfoque integral: cuerpo, mente y disciplina. Nuestro equipo está comprometido en acompañarte en cada paso de tu transformación, con metodologías probadas y una comunidad que te impulsa.
+      </p>
+      <div class="stats-row">
+        <div class="stat">
+          <div class="stat-icon">😊</div>
+          <div>
+            <div class="stat-num">+500</div>
+            <div class="stat-label">Miembros felices</div>
+          </div>
+        </div>
+        <div class="stat">
+          <div class="stat-icon">🏆</div>
+          <div>
+            <div class="stat-num">+10</div>
+            <div class="stat-label">Años de experiencia</div>
+          </div>
+        </div>
+        <div class="stat">
+          <div class="stat-icon">📍</div>
+          <div>
+            <div class="stat-num">1</div>
+            <div class="stat-label">Ubicación</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PLANES -->
+<section id="planes">
+  <div class="section-label">Nuestros Planes</div>
+  <h2 class="section-title" style="color:var(--white)">Elige tu plan ideal</h2>
+
+  <div class="planes-grid">
+    <div class="plan-card reveal">
+      <div class="plan-name">Básico</div>
+      <p style="color:var(--text-muted);font-size:14px">Perfecto para empezar</p>
+      <div class="plan-price"><span>RD$</span>1,800</div>
+      <div class="plan-period">por mes</div>
+      <ul class="plan-features">
+        <li>Acceso al gym (L–V)</li>
+        <li>Evaluación inicial</li>
+        <li>Rutina básica incluida</li>
+        <li>Casillero</li>
+      </ul>
+      <a href="#contacto" class="btn-plan btn-plan-outline">Elegir plan</a>
+    </div>
+
+    <div class="plan-card featured reveal" style="transition-delay:.1s">
+      <div class="plan-badge">⭐ Más popular</div>
+      <div class="plan-name" style="color:var(--black)">Pro</div>
+      <p style="color:rgba(0,0,0,0.6);font-size:14px">Para quienes van en serio</p>
+      <div class="plan-price" style="color:var(--black)"><span>RD$</span>3,200</div>
+      <div class="plan-period" style="color:rgba(0,0,0,0.5)">por mes</div>
+      <ul class="plan-features">
+        <li>Acceso ilimitado 7 días</li>
+        <li>Entrenador personal (4 ses.)</li>
+        <li>Plan nutricional básico</li>
+        <li>Clases grupales incluidas</li>
+        <li>Seguimiento mensual</li>
+      </ul>
+      <a href="#contacto" class="btn-plan btn-plan-dark">Elegir plan</a>
+    </div>
+
+    <div class="plan-card reveal" style="transition-delay:.2s">
+      <div class="plan-name">Elite</div>
+      <p style="color:var(--text-muted);font-size:14px">Transformación total</p>
+      <div class="plan-price"><span>RD$</span>5,500</div>
+      <div class="plan-period">por mes</div>
+      <ul class="plan-features">
+        <li>Acceso ilimitado VIP</li>
+        <li>Entrenador personal ilimitado</li>
+        <li>Asesoría nutricional completa</li>
+        <li>Todas las clases grupales</li>
+        <li>Seguimiento semanal</li>
+        <li>Acceso a zona premium</li>
+      </ul>
+      <a href="#contacto" class="btn-plan btn-plan-outline">Elegir plan</a>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIOS -->
+<section id="testimonios">
+  <div class="section-label">Testimonios</div>
+  <h2 class="section-title">Lo que dicen<br>nuestros miembros</h2>
+
+  <div class="testimonios-grid">
+    <div class="testimonio-card reveal">
+      <div class="quote-icon">"</div>
+      <p class="testimonio-text">FitZone cambió mi estilo de vida. Los entrenadores son increíbles y el ambiente te motiva a dar más. En 3 meses logré resultados que nunca imaginé.</p>
+      <div class="testimonio-author">
+        <img class="author-avatar" src="https://randomuser.me/api/portraits/men/32.jpg" alt="Carlos M.">
+        <div class="author-info">
+          <h4>Carlos M.</h4>
+          <div class="stars">★★★★★</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="testimonio-card reveal" style="transition-delay:.1s">
+      <div class="quote-icon">"</div>
+      <p class="testimonio-text">Las clases grupales son mis favoritas, siempre hay energía y buenos resultados. El equipo es muy profesional y te apoyan en todo momento.</p>
+      <div class="testimonio-author">
+        <img class="author-avatar" src="https://randomuser.me/api/portraits/women/44.jpg" alt="Laura G.">
+        <div class="author-info">
+          <h4>Laura G.</h4>
+          <div class="stars">★★★★★</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="testimonio-card reveal" style="transition-delay:.2s">
+      <div class="quote-icon">"</div>
+      <p class="testimonio-text">Gracias a su plan nutricional y entrenamiento personalizado logré mi mejor versión. Lo recomiendo 100%. Es más que un gimnasio, es una familia.</p>
+      <div class="testimonio-author">
+        <img class="author-avatar" src="https://randomuser.me/api/portraits/men/67.jpg" alt="Andrés P.">
+        <div class="author-info">
+          <h4>Andrés P.</h4>
+          <div class="stars">★★★★★</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA BAND -->
+<div class="cta-band">
+  <div class="cta-icon-wrap">📅</div>
+  <div class="cta-text">
+    <h2>¿Listo para comenzar tu transformación?</h2>
+    <p>Únete hoy a FitZone y recibe una evaluación física gratuita.</p>
+  </div>
+  <a href="#contacto" class="btn-primary" style="white-space:nowrap">Quiero empezar →</a>
+</div>
+
+<!-- FOOTER -->
+<footer id="contacto">
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <a href="#inicio" class="logo">
+        <div class="logo-icon">⚡</div>
+        <div class="logo-text">FIT<span>ZONE</span></div>
+      </a>
+      <p>Tu mejor versión empieza aquí. Únete a la comunidad más comprometida con tu bienestar.</p>
+      <div class="social-links">
+        <a href="#" class="social-link">📷</a>
+        <a href="#" class="social-link">👤</a>
+        <a href="#" class="social-link">🎵</a>
+      </div>
+    </div>
+
+    <div class="footer-col">
+      <h4>Enlaces</h4>
+      <ul>
+        <li><a href="#inicio">Inicio</a></li>
+        <li><a href="#servicios">Servicios</a></li>
+        <li><a href="#nosotros">Sobre Nosotros</a></li>
+        <li><a href="#planes">Planes</a></li>
+        <li><a href="#contacto">Contacto</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-col">
+      <h4>Servicios</h4>
+      <ul>
+        <li><a href="#">Entrenamiento Personalizado</a></li>
+        <li><a href="#">Asesoría Nutricional</a></li>
+        <li><a href="#">Clases Grupales</a></li>
+        <li><a href="#">Seguimiento y Evaluación</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-col">
+      <h4>Contacto</h4>
+      <ul class="footer-contact">
+        <li><span class="icon">📞</span> +1 (809) 123-4567</li>
+        <li><span class="icon">✉️</span> info@fitzone.com</li>
+        <li><span class="icon">📍</span> Av. Winston Churchill 123,<br>Santo Domingo, RD</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <p>© 2026 FitZone. Todos los derechos reservados.</p>
+    <p style="color:var(--gray-light)">Hecho con 💛 en Santo Domingo</p>
+  </div>
+</footer>
+
+<script>
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) e.target.classList.add('visible');
+    });
+  }, { threshold: 0.1 });
+  reveals.forEach(r => observer.observe(r));
+
+  // Nav active link
+  const sections = document.querySelectorAll('section[id], footer[id]');
+  const navLinks = document.querySelectorAll('.nav-links a');
+  window.addEventListener('scroll', () => {
+    let current = '';
+    sections.forEach(s => {
+      if (window.scrollY >= s.offsetTop - 100) current = s.getAttribute('id');
+    });
+    navLinks.forEach(a => {
+      a.classList.remove('active');
+      if (a.getAttribute('href') === '#' + current) a.classList.add('active');
+    });
+
+    // Navbar shrink
+    document.getElementById('navbar').style.height =
+      window.scrollY > 50 ? '58px' : '70px';
+  });
+
+  // Mobile menu
+  let menuOpen = false;
+  function toggleMenu() {
+    menuOpen = !menuOpen;
+    const nav = document.querySelector('.nav-links');
+    nav.style.display = menuOpen ? 'flex' : 'none';
+    nav.style.flexDirection = 'column';
+    nav.style.position = 'absolute';
+    nav.style.top = '70px';
+    nav.style.left = '0';
+    nav.style.right = '0';
+    nav.style.background = 'rgba(10,10,10,0.98)';
+    nav.style.padding = '20px 5%';
+    nav.style.gap = '20px';
+  }
+</script>
+</body>
+</html>
